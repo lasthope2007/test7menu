@@ -36,12 +36,7 @@ export function normalizeFa(input = '') {
 
 /** Pages CMS may store media paths with a leading slash; keep everything
     relative so the site also works under /repo-name/ on GitHub Pages. */
-export const assetPath = (path = '') => {
-  const clean = String(path).trim().replace(/^\/+/, '');
-  if (!clean) return '';
-  if (/^(https?:|data:|blob:)/i.test(clean)) return clean;
-  return new URL(`../${clean}`, import.meta.url).href;
-};
+export const assetPath = (path = '') => String(path).trim().replace(/^\/+/, '');
 
 export function debounce(fn, wait = 140) {
   let timer;
