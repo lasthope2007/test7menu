@@ -61,11 +61,18 @@ export class ProductModal {
       .join('');
     this.dietary.hidden = !(product.dietary || []).length;
 
-    this.dialog.showModal();
+    if (typeof this.dialog.showModal === 'function') {
+      this.dialog.showModal();
+    } else {
+      // Graceful fallback for browsers without the native dialog API.
+      this.dialog.setAttribute('open', '');
+    }
   }
 
   close() {
-    if (this.dialog.open) this.dialog.close();
+    if (!this.dialog.open) return;
+    if (typeof this.dialog.close === 'function') this.dialog.close();
+    else this.dialog.removeAttribute('open');
   }
 }
 
@@ -143,6 +150,8 @@ export class MenuController {
   setCategory(slug) {
     this.activeCat = slug;
     this.render();
+    const activeChip = this.chips.querySelector(`[data-cat="${CSS.escape(slug)}"]`);
+    activeChip?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
     const menuTop = this.grid.getBoundingClientRect().top + window.scrollY - 150;
     if (window.scrollY > menuTop) {
       window.scrollTo({ top: menuTop, behavior: 'smooth' });
