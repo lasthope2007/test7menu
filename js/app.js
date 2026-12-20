@@ -7,7 +7,9 @@ import { $, $$, assetPath, escapeHtml, accentBrandTitle, debounce, icon } from '
 import { MenuController, ProductModal } from './menu.js';
 
 function loadJSON(path) {
-  return fetch(path, { headers: { Accept: 'application/json' } }).then((res) => {
+  // Resolve from this module so /repo and /repo/ both work on GitHub Pages.
+  const url = new URL(`../${String(path).replace(/^\\/+/, '')}`, import.meta.url);
+  return fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-cache' }).then((res) => {
     if (!res.ok) throw new Error(`${path} → HTTP ${res.status}`);
     return res.json();
   });
@@ -131,7 +133,9 @@ function setupHeader() {
   };
   setHeaderVar();
   window.addEventListener('resize', debounce(setHeaderVar, 160));
+  window.addEventListener('orientationchange', () => window.setTimeout(setHeaderVar, 180));
   window.addEventListener('load', setHeaderVar);
+  if (document.fonts?.ready) document.fonts.ready.then(setHeaderVar).catch(() => {});
 }
 
 function setupMobileNav() {
@@ -145,7 +149,14 @@ function setupMobileNav() {
     const open = header.classList.toggle('nav-open');
     toggle.setAttribute('aria-expanded', String(open));
   });
-  $$('#mobile-nav a, #mobile-nav button').forEach((el) => el.addEventListener('click', close));
+  $('#mobile-nav a, #mobile-nav button').forEach((el) => el.addEventListener('click', close));
+  document.addEventListener('pointerdown', (event) => {
+    if (!header.contains(event.target)) close();
+  });
+  window.addEventListener('resize', debounce(() => {
+    if (window.matchMedia('(min-width: 921px)').matches) close();
+    document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`);
+  }, 120));
   window.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') close();
   });
@@ -154,6 +165,10 @@ function setupMobileNav() {
 function setupReveal() {
   const targets = $$('.reveal');
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    targets.forEach((el) => el.classList.add('in-view'));
+    return;
+  }
+  if (!('IntersectionObserver' in window)) {
     targets.forEach((el) => el.classList.add('in-view'));
     return;
   }
@@ -201,7 +216,10 @@ function showLoadError(error) {
       <div class="error-box">
         <h3>منو بارگیری نشد</h3>
         <p>${fileHint}</p>
+        <p class="error-box__detail">جزئیات فنی: ${escapeHtml(error?.message || 'خطای نامشخص')}</p>
+        <button type="button" class="menu-empty__clear" id="retry-menu-load">تلاش دوباره</button>
       </div>`;
+    $('#retry-menu-load')?.addEventListener('click', () => window.location.reload());
     box.hidden = false;
   }
 }
