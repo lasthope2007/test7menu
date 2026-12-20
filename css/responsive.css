@@ -339,6 +339,11 @@
     cursor: pointer;
   }
 
+  .nav-toggle .ic--menu { display: inline-block; }
+  .nav-toggle .ic--close { display: none; }
+  .site-header.nav-open .nav-toggle .ic--menu { display: none; }
+  .site-header.nav-open .nav-toggle .ic--close { display: inline-block; }
+
   .mobile-nav {
     display: flex;
     flex-direction: column;
