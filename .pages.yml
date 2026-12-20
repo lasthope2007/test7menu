@@ -34,6 +34,9 @@ content:
       - name: logo
         label: لوگو
         type: image
+      - name: heroImage
+        label: تصویر اصلی بخش هیرو
+        type: image
       - name: heroKicker
         label: کیکر هیرو (انگلیسی)
         type: string
