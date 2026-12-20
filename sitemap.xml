@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- نشانی زیر را پس از انتشار با دامنه واقعی خودتان جایگزین کنید
-     (replace the URL with your real deployed domain after publishing) -->
+<!-- Canonical GitHub Pages URL for this repository. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lasthope2007.github.io/test7menu/</loc>
