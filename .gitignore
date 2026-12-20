@@ -1,0 +1,18 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+
+# development artifacts
+node_modules/
+*.log
+npm-debug.log*
+
+# environment & secrets
+.env
+.env.*
+
+# editors
+.vscode/
+.idea/

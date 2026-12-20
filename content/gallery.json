@@ -1,0 +1,34 @@
+{
+  "gallery": [
+    {
+      "image": "assets/images/brand/interior.webp",
+      "caption": "فضای داخلی کافه ریشه",
+      "order": 1
+    },
+    {
+      "image": "assets/images/brand/hero.webp",
+      "caption": "صبح‌های قهوه‌ای ریشه",
+      "order": 2
+    },
+    {
+      "image": "assets/images/products/pistachio-latte.webp",
+      "caption": "پسته لاته؛ امضای ریشه",
+      "order": 3
+    },
+    {
+      "image": "assets/images/products/persian-tea.webp",
+      "caption": "چای ایرانی در استکان سنتی",
+      "order": 4
+    },
+    {
+      "image": "assets/images/products/matcha.webp",
+      "caption": "ماچای تازه‌دم روی یخ",
+      "order": 5
+    },
+    {
+      "image": "assets/images/products/cheesecake.webp",
+      "caption": "چیزکیک سن‌سباستینِ خانگی",
+      "order": 6
+    }
+  ]
+}

@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>کافه ریشه | منوی آنلاین قهوه تخصصی — از ریشه تا طعم</title>
+  <meta name="description" content="منوی آنلاین کافه ریشه: قهوه‌های گرم و سرد، نوشیدنی‌های تخصصی، چای و دمنوش، کیک و دسر، صبحانه و ساندویچ؛ همراه با قیمت‌های به‌روز و تصاویر واقعی.">
+  <meta name="theme-color" content="#F5F1E8">
+  <meta name="color-scheme" content="light">
+
+  <!-- Open Graph / Twitter (values sync with content/settings.json at runtime) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="کافه ریشه">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:title" content="کافه ریشه | منوی آنلاین قهوه تخصصی">
+  <meta property="og:description" content="از ریشه تا طعم؛ منوی آنلاین کافه ریشه با قهوه‌های تخصصی، دمنوش‌های گیاهی و دسرهای خانگی.">
+  <meta property="og:url" content="https://risheh-cafe.example.com/">
+  <meta property="og:image" content="https://risheh-cafe.example.com/assets/images/brand/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://risheh-cafe.example.com/">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+  <!-- local fonts -->
+  <link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Vazirmatn-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- hero image -->
+  <link rel="preload" href="assets/images/brand/hero.webp" as="image" fetchpriority="high">
+
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "کافه ریشه",
+    "alternateName": "RĪSHEH CAFÉ",
+    "slogan": "از ریشه تا طعم",
+    "servesCuisine": "قهوه تخصصی، دسر، صبحانه",
+    "priceRange": "۸۵٬۰۰۰ تا ۴۲۰٬۰۰۰ تومان",
+    "image": "assets/images/brand/hero.webp",
+    "url": "https://risheh-cafe.example.com/",
+    "telephone": "+982126745512",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "خیابان ولیعصر، بالاتر از پارک‌وی، کوچه‌ی باغ نور، پلاک ۱۲",
+      "addressLocality": "تهران",
+      "addressCountry": "IR"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+        "opens": "08:00",
+        "closes": "23:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Friday",
+        "opens": "09:00",
+        "closes": "24:00"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#menu">پرش به منو</a>
+
+  <!-- SVG icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="m20 20-3.8-3.8"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h10"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="m14 6-6 6 6 6"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M19 12H5"/>
+      <path d="m11 6-6 6 6 6"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"/>
+      <path d="M12 7.5V12l3 2"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 21s-6.5-5.2-6.5-10a6.5 6.5 0 0 1 13 0c0 4.8-6.5 10-6.5 10Z"/>
+      <circle cx="12" cy="11" r="2.3"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <path d="M5.5 4h3L10 8l-2 1.5a12 12 0 0 0 6.5 6.5L16 14l4 1.5v3A1.5 1.5 0 0 1 18.4 20 15.5 15.5 0 0 1 4 5.6 1.5 1.5 0 0 1 5.5 4Z"/>
+    </symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="16" height="16" rx="4.5"/>
+      <circle cx="12" cy="12" r="3.6"/>
+      <circle cx="16.8" cy="7.2" r="1.1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24">
+      <path d="M21 5 3.8 11.5c-.9.35-.86 1.6.05 1.9l4.3 1.4 1.6 4.6c.3.85 1.45.95 1.9.17l2.1-3.6 4.4 1.45c.75.25 1.5-.4 1.35-1.2L21 5Z"/>
+      <path d="M8.2 14.8 18 7"/>
+    </symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+      <path d="M5 19c0-7 4.5-12 14-13-.5 9-5 13-11 13"/>
+      <path d="M5 19c3-5 6-8 10-10"/>
+    </symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24">
+      <path d="M5 9h11v5.5A5.5 5.5 0 0 1 10.5 20h-0A5.5 5.5 0 0 1 5 14.5V9Z"/>
+      <path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/>
+      <path d="M8.5 4.5c.8.7.8 1.3 0 2M12.5 4.5c.8.7.8 1.3 0 2"/>
+    </symbol>
+    <symbol id="i-external" viewBox="0 0 24 24">
+      <path d="M14 5h5v5"/>
+      <path d="m19 5-8 8"/>
+      <path d="M19 13.5V18a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 18V7a1.5 1.5 0 0 1 1.5-1.5H11"/>
+    </symbol>
+  </svg>
+
+  <!-- ================= header ================= -->
+  <header class="site-header" id="site-header">
+    <div class="topbar">
+      <span class="topbar__item"><svg class="ic"><use href="#i-clock"></use></svg><span id="topbar-hours">شنبه تا چهارشنبه، ۸:۰۰ تا ۲۳:۰۰</span></span>
+      <span class="topbar__item topbar__item--address"><svg class="ic"><use href="#i-pin"></use></svg><span>تهران، خیابان ولیعصر</span></span>
+      <a class="topbar__item" id="topbar-phone" href="tel:+982126745512"><svg class="ic"><use href="#i-phone"></use></svg><span>۰۲۱ ۲۶۷۴ ۵۵۱۲</span></a>
+    </div>
+    <div class="container header-inner">
+      <a class="brand" href="#hero" aria-label="کافه ریشه — بازگشت به ابتدای صفحه">
+        <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true" fill="none">
+          <path d="M15 41c1-13 4-23 14-33" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M29 8c4.6-3 9.4-2.2 11.6 2.6-3.8 3.2-9.4 2.6-11.6-2.6Z" fill="currentColor"/>
+          <path d="M23.5 16.5c4-3.6 9.4-3 11.6 1.8-3.6 3-9.2 2.6-11.6-1.8Z" fill="#A5AD91"/>
+          <path d="M19.5 25c3.8-3.4 9-2.9 11.2 1.8-3.5 2.9-8.9 2.5-11.2-1.8Z" fill="currentColor"/>
+          <path d="M17.5 33.5c3.2-3 7.8-2.6 9.8 1.6-3.1 2.7-7.8 2.4-9.8-1.6Z" fill="#A5AD91"/>
+          <circle cx="25.5" cy="10.5" r="2.4" fill="#352820"/>
+        </svg>
+        <span class="brand__names">
+          <span class="brand__fa" id="brand-name-fa">کافه ریشه</span>
+          <span class="brand__en" id="brand-name-en">RĪSHEH CAFÉ</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="ناوبری اصلی">
+        <a href="#menu">منو</a>
+        <a href="#about">درباره ریشه</a>
+        <a href="#gallery">گالری</a>
+        <a href="#visit">تماس</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-phone" id="header-phone" href="tel:+982126745512">
+          <svg class="ic"><use href="#i-phone"></use></svg><span>۰۲۱ ۲۶۷۴ ۵۵۱۲</span>
+        </a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="بازکردن منوی ناوبری">
+          <svg class="ic ic--menu"><use href="#i-menu"></use></svg>
+          <svg class="ic ic--close"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="ناوبری موبایل">
+      <a href="#menu">منو</a>
+      <a href="#about">درباره ریشه</a>
+      <a href="#gallery">گالری</a>
+      <a href="#visit">تماس</a>
+      <a class="mobile-nav__phone" href="tel:+982126745512">
+        <svg class="ic"><use href="#i-phone"></use></svg><span>۰۲۱ ۲۶۷۴ ۵۵۱۲</span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= hero ================= -->
+    <section class="hero" id="hero">
+      <div class="container hero__grid">
+        <div class="hero__content reveal">
+          <p class="kicker kicker--en hero__kicker" id="hero-kicker">RĪSHEH CAFÉ — SPECIALTY COFFEE</p>
+          <h1 class="hero__title" id="hero-title">از ریشه تا طعم</h1>
+          <p class="hero__subtitle" id="hero-subtitle">کافه ریشه خانه‌ی قهوه تخصصی است؛ جایی که دانه‌های تک‌خاستگاه، دمنوش‌های گیاهی و دسرهای خانگی در فضایی آرام و سبز به هم می‌رسند.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" id="hero-cta" href="#menu">مشاهده منو <svg class="ic"><use href="#i-arrow"></use></svg></a>
+            <a class="btn btn--ghost" id="hero-secondary" href="#visit">ساعات کاری و نشانی</a>
+          </div>
+          <div class="hero__chips" id="hero-chips"></div>
+        </div>
+        <div class="hero__media reveal">
+          <figure class="hero__figure">
+            <img id="hero-image" src="assets/images/brand/hero.webp" alt="کافه ریشه — از ریشه تا طعم" width="1344" height="768" fetchpriority="high" decoding="async">
+          </figure>
+          <span class="hero__float" id="hero-float">از ریشه تا طعم</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= brand intro ================= -->
+    <section class="intro section" id="about">
+      <div class="container intro__grid">
+        <div class="intro__content reveal">
+          <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+            <span class="kicker" id="intro-kicker">درباره ریشه</span>
+            <span class="kicker kicker--en" id="intro-kicker-en">OUR STORY</span>
+          </div>
+          <h2 class="intro__title" id="intro-title">مکثی آرام، میان شلوغی روز</h2>
+          <blockquote class="intro__quote">
+            <p id="intro-quote">ریشه، جایی برای مکث میان شلوغی روز؛ جایی که قهوه، عطر گیاهان و لحظه‌های آرام به هم می‌رسند.</p>
+          </blockquote>
+          <div class="intro__body" id="intro-body"></div>
+        </div>
+        <figure class="intro__figure reveal">
+          <img id="intro-image" src="assets/images/brand/interior.webp" alt="فضای داخلی کافه ریشه" width="1344" height="768" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= menu ================= -->
+    <section class="section menu" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker kicker--en">Menu</p>
+            <h2 class="section-head__title">منوی ریشه</h2>
+            <p class="section-head__desc">از شات خالص اسپرسو تا دمنوش‌های گیاهی و دسرهای خانگی؛ همه‌ی قیمت‌ها به تومان است.</p>
+          </div>
+          <div class="menu-toolbar">
+            <div class="search-box">
+              <svg class="ic ic--search"><use href="#i-search"></use></svg>
+              <input type="search" id="menu-search" placeholder="جست‌وجوی نام نوشیدنی یا دسر…" aria-label="جست‌وجو در منو" autocomplete="off">
+              <button type="button" class="search-clear" aria-label="پاک‌کردن جست‌وجو">
+                <svg class="ic"><use href="#i-close"></use></svg>
+              </button>
+            </div>
+            <span class="search-hint">جست‌وجوی سریع با کلید <kbd>/</kbd></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-nav-wrap">
+        <div class="container">
+          <nav class="cat-nav" id="cat-nav" aria-label="دسته‌بندی‌های منو"></nav>
+        </div>
+      </div>
+
+      <div class="container">
+        <p class="menu-count" id="menu-count" hidden></p>
+        <div class="featured" id="featured" hidden></div>
+
+        <div class="menu-skeleton" id="menu-skeleton" aria-hidden="true">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+
+        <div id="menu-grid"></div>
+
+        <div class="menu-empty" id="menu-empty" hidden>
+          <svg class="ic"><use href="#i-cup"></use></svg>
+          <h3 class="menu-empty__title">چیزی پیدا نشد</h3>
+          <p class="menu-empty__text">چیز دیگری امتحان کنید؛ یا یکی از این پیشنهادها را ببینید:</p>
+          <div class="menu-empty__actions">
+            <button type="button" class="menu-empty__suggest" data-suggest="لاته">لاته</button>
+            <button type="button" class="menu-empty__suggest" data-suggest="چیزکیک">چیزکیک</button>
+            <button type="button" class="menu-empty__suggest" data-suggest="کلد برو">کلد برو</button>
+            <button type="button" class="menu-empty__suggest" data-suggest="دمنوش">دمنوش</button>
+            <button type="button" class="menu-empty__clear" data-clear>پاک‌کردن جست‌وجو</button>
+          </div>
+        </div>
+
+        <div id="menu-error" hidden></div>
+
+        <noscript>
+          <div class="error-box" style="margin-top:2rem;">
+            <h3>جاوااسکریپت خاموش است</h3>
+            <p>منوی آنلاین ریشه برای نمایش محصولات و جست‌وجو به جاوااسکریپت نیاز دارد؛ لطفاً آن را فعال کنید.</p>
+          </div>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ================= gallery ================= -->
+    <section class="gallery section" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker kicker--en">Gallery</p>
+            <h2 class="section-head__title">حال‌وهوای ریشه</h2>
+          </div>
+        </div>
+        <div class="gallery-track" id="gallery-track"></div>
+      </div>
+    </section>
+
+    <!-- ================= visit ================= -->
+    <section class="section" id="visit">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker kicker--en">Visit Us</p>
+            <h2 class="section-head__title">بیایید دیدار</h2>
+          </div>
+        </div>
+        <div class="visit__grid">
+          <div class="visit-card reveal">
+            <h3 class="visit-card__head"><svg class="ic"><use href="#i-clock"></use></svg>ساعات کاری</h3>
+            <ul id="hours-list">
+              <li class="hours-row"><span>شنبه تا چهارشنبه</span><span class="hours-row__time">۸:۰۰ تا ۲۳:۰۰</span></li>
+              <li class="hours-row"><span>پنجشنبه و جمعه</span><span class="hours-row__time">۹:۰۰ تا ۲۴:۰۰</span></li>
+            </ul>
+          </div>
+          <div class="visit-card reveal">
+            <h3 class="visit-card__head"><svg class="ic"><use href="#i-pin"></use></svg>نشانی</h3>
+            <p class="visit-card__text" id="visit-address">تهران، خیابان ولیعصر، بالاتر از پارک‌وی، کوچه‌ی باغ نور، پلاک ۱۲</p>
+            <a class="visit-card__link" id="visit-maps" href="https://www.google.com/maps" target="_blank" rel="noopener">
+              دریافت مسیر<svg class="ic"><use href="#i-external"></use></svg>
+            </a>
+          </div>
+          <div class="visit-card reveal">
+            <h3 class="visit-card__head"><svg class="ic"><use href="#i-phone"></use></svg>تماس و شبکه‌ها</h3>
+            <a class="visit-card__link" id="visit-phone" href="tel:+982126745512" style="margin-top:0;">
+              <svg class="ic"><use href="#i-phone"></use></svg><span id="visit-phone-number">۰۲۱ ۲۶۷۴ ۵۵۱۲</span>
+            </a>
+            <div class="visit-card__actions">
+              <a class="menu-empty__suggest" id="visit-instagram" href="https://instagram.com/risheh.cafe" target="_blank" rel="noopener">اینستاگرام</a>
+              <a class="menu-empty__suggest" id="visit-telegram" href="https://t.me/rishehcafe" target="_blank" rel="noopener">تلگرام</a>
+            </div>
+          </div>
+        </div>
+        <p class="visit-note" id="visit-note">صبحانه تا ساعت ۱۲ ظهر سرو می‌شود و طبقه‌ی دوم برای کار و مطالعه با لپ‌تاپ آماده است.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= footer ================= -->
+  <footer class="site-footer">
+    <div class="container site-footer__top">
+      <div class="footer-brand">
+        <svg class="footer-brand__mark" viewBox="0 0 48 48" aria-hidden="true" fill="none">
+          <path d="M15 41c1-13 4-23 14-33" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M29 8c4.6-3 9.4-2.2 11.6 2.6-3.8 3.2-9.4 2.6-11.6-2.6Z" fill="currentColor"/>
+          <path d="M23.5 16.5c4-3.6 9.4-3 11.6 1.8-3.6 3-9.2 2.6-11.6-1.8Z" fill="currentColor"/>
+          <path d="M19.5 25c3.8-3.4 9-2.9 11.2 1.8-3.5 2.9-8.9 2.5-11.2-1.8Z" fill="currentColor"/>
+          <path d="M17.5 33.5c3.2-3 7.8-2.6 9.8 1.6-3.1 2.7-7.8 2.4-9.8-1.6Z" fill="currentColor"/>
+          <circle cx="25.5" cy="10.5" r="2.4" fill="#F5F1E8"/>
+        </svg>
+        <div class="footer-brand__names">
+          <span class="footer-brand__fa">کافه ریشه</span>
+          <span class="footer-brand__en">RĪSHEH CAFÉ</span>
+        </div>
+        <p class="footer-tagline" id="footer-tagline">از ریشه تا طعم</p>
+        <div class="footer-socials">
+          <a id="footer-instagram" href="https://instagram.com/risheh.cafe" target="_blank" rel="noopener" aria-label="اینستاگرام کافه ریشه">
+            <svg class="ic"><use href="#i-instagram"></use></svg>
+          </a>
+          <a id="footer-telegram" href="https://t.me/rishehcafe" target="_blank" rel="noopener" aria-label="تلگرام کافه ریشه">
+            <svg class="ic"><use href="#i-telegram"></use></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-col__title">دسترسی سریع</h3>
+        <nav class="footer-links" aria-label="ناوبری پابرگ">
+          <a href="#menu">منو</a>
+          <a href="#about">درباره ریشه</a>
+          <a href="#gallery">گالری</a>
+          <a href="#visit">ساعات کاری و نشانی</a>
+        </nav>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-col__title">ساعات کاری</h3>
+        <ul class="footer-hours" id="footer-hours">
+          <li><span>شنبه تا چهارشنبه</span><span>۸:۰۰ تا ۲۳:۰۰</span></li>
+          <li><span>پنجشنبه و جمعه</span><span>۹:۰۰ تا ۲۴:۰۰</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <p id="footer-copy">© ۱۴۰۵ کافه ریشه — از ریشه تا طعم. تمامی حقوق محفوظ است.</p>
+      <p id="footer-note">همه‌ی قیمت‌ها به تومان است؛ قیمت‌های این نسخه نمایشی‌اند و پیش از انتشار به‌روزرسانی می‌شوند.</p>
+    </div>
+  </footer>
+
+  <!-- ================= product modal ================= -->
+  <dialog class="product-modal" id="product-modal" aria-labelledby="modal-name">
+    <div class="product-modal__frame">
+      <button type="button" class="product-modal__close" aria-label="بستن جزئیات محصول">
+        <svg class="ic"><use href="#i-close"></use></svg>
+      </button>
+      <figure class="product-modal__media">
+        <img id="modal-image" alt="" width="460" height="345" decoding="async">
+      </figure>
+      <div class="product-modal__body">
+        <span class="badge" id="modal-badge" hidden></span>
+        <h3 class="product-modal__name" id="modal-name"></h3>
+        <p class="product-modal__en" id="modal-en"></p>
+        <p class="product-modal__price" id="modal-price"></p>
+        <p class="product-modal__desc" id="modal-desc"></p>
+        <p class="notice" id="modal-unavailable" hidden>این مورد موقتاً ناموجود است؛ لطفاً بعداً سر بزنید.</p>
+        <h4 class="product-modal__subtitle">مواد اولیه</h4>
+        <ul class="product-modal__ingredients" id="modal-ingredients"></ul>
+        <div class="product-modal__tags" id="modal-dietary"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

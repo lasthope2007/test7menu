@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# بعد از انتشار، نشانی زیر را با دامنه واقعی خودتان جایگزین کنید
+# (replace with your real deployed URL after publishing)
+Sitemap: https://risheh-cafe.example.com/sitemap.xml

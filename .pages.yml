@@ -1,0 +1,259 @@
+# ============================================================
+# Pages CMS configuration — https://pagescms.org
+# This file lets the café owner manage ALL website content
+# (restaurant info, categories, products, gallery) from
+# https://app.pagescms.org — changes are committed straight to
+# these JSON files, which the public website reads.
+# ============================================================
+
+# Uploaded images land in assets/images/uploads and are served
+# from /assets/images/uploads/... (the site normalizes the
+# leading slash so relative paths keep working on project pages)
+media:
+  input: assets/images/uploads
+  output: /assets/images/uploads
+
+content:
+
+  # ---------- restaurant settings ----------
+  - name: settings
+    label: اطلاعات کافه
+    type: file
+    path: content/settings.json
+    fields:
+      - name: nameFa
+        label: نام فارسی کافه
+        type: string
+        required: true
+      - name: nameEn
+        label: نام انگلیسی کافه
+        type: string
+      - name: tagline
+        label: شعار برند
+        type: string
+      - name: logo
+        label: لوگو
+        type: image
+      - name: heroKicker
+        label: کیکر هیرو (انگلیسی)
+        type: string
+      - name: heroTitle
+        label: تیتر هیرو
+        type: string
+        required: true
+      - name: heroSubtitle
+        label: توضیح هیرو
+        type: text
+      - name: heroCtaText
+        label: متن دکمه اصلی هیرو
+        type: string
+      - name: heroCtaHref
+        label: مقصد دکمه اصلی
+        type: string
+      - name: heroSecondaryText
+        label: متن دکمه دوم هیرو
+        type: string
+      - name: heroSecondaryHref
+        label: مقصد دکمه دوم
+        type: string
+      - name: heroHighlights
+        label: ویژگی‌های شاخص هیرو
+        type: string
+        list: true
+      - name: introKicker
+        label: کیکر معرفی (فارسی)
+        type: string
+      - name: introKickerEn
+        label: کیکر معرفی (انگلیسی)
+        type: string
+      - name: introTitle
+        label: تیتر بخش معرفی
+        type: string
+      - name: introQuote
+        label: نقل‌قول معرفی
+        type: text
+      - name: introBody
+        label: متن معرفی (پاراگراف‌ها را با یک خط خالی جدا کنید)
+        type: text
+      - name: introImage
+        label: تصویر بخش معرفی
+        type: image
+      - name: address
+        label: نشانی
+        type: text
+      - name: mapsQuery
+        label: عبارت جست‌وجوی نقشه
+        type: string
+      - name: phoneDisplay
+        label: شماره تماس (نمایش)
+        type: string
+      - name: phoneHref
+        label: شماره تماس (لینک، با +98)
+        type: string
+      - name: instagram
+        label: لینک اینستاگرام
+        type: string
+      - name: telegram
+        label: لینک تلگرام
+        type: string
+      - name: hours
+        label: ساعات کاری
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{days} — {time}'
+        fields:
+          - name: days
+            label: روزها
+            type: string
+          - name: time
+            label: ساعت
+            type: string
+      - name: visitNote
+        label: یادداشت بخش بازدید
+        type: text
+      - name: footerNote
+        label: یادداشت پابرگ
+        type: text
+      - name: copyright
+        label: متن کپی‌رایت
+        type: string
+      - name: seoTitle
+        label: عنوان سئو
+        type: string
+      - name: seoDescription
+        label: توضیح سئو
+        type: text
+      - name: siteUrl
+        label: نشانی سایت (برای سئو)
+        type: string
+
+  # ---------- menu categories ----------
+  - name: categories
+    label: دسته‌بندی‌های منو
+    type: file
+    path: content/categories.json
+    fields:
+      - name: categories
+        label: دسته‌بندی‌ها
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name} ({slug})'
+        fields:
+          - name: slug
+            label: شناسه (انگلیسی، بدون فاصله)
+            type: string
+            required: true
+            pattern: "^[a-z0-9-]+$"
+          - name: name
+            label: نام فارسی
+            type: string
+            required: true
+          - name: nameEn
+            label: نام انگلیسی
+            type: string
+          - name: description
+            label: توضیح کوتاه
+            type: text
+          - name: order
+            label: ترتیب نمایش
+            type: number
+          - name: visible
+            label: نمایش داده شود؟
+            type: boolean
+
+  # ---------- products ----------
+  - name: products
+    label: محصولات
+    type: file
+    path: content/products.json
+    fields:
+      - name: products
+        label: محصولات
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{nameFa} — {price} تومان'
+        fields:
+          - name: id
+            label: شناسه محصول (انگلیسی، بدون فاصله)
+            type: string
+            required: true
+            pattern: "^[a-z0-9-]+$"
+          - name: nameFa
+            label: نام فارسی
+            type: string
+            required: true
+          - name: nameEn
+            label: نام انگلیسی
+            type: string
+          - name: category
+            label: دسته (شناسه دسته‌بندی)
+            type: select
+            options:
+              - hot-coffee
+              - cold-coffee
+              - specialty
+              - tea-herbal
+              - dessert
+              - breakfast
+              - sandwiches
+          - name: description
+            label: توضیحات
+            type: text
+            required: true
+          - name: price
+            label: قیمت (تومان — فقط عدد)
+            type: number
+            required: true
+          - name: image
+            label: تصویر محصول
+            type: image
+          - name: available
+            label: موجود است؟
+            type: boolean
+          - name: featured
+            label: پیشنهاد سرآشپز؟
+            type: boolean
+          - name: badge
+            label: برچسب (مثلاً پرفروش، جدید — خالی برای بدون برچسب)
+            type: string
+          - name: ingredients
+            label: مواد اولیه
+            type: string
+            list: true
+          - name: dietary
+            label: ویژگی‌های غذایی (وگان، حاوی لبنیات، …)
+            type: string
+            list: true
+          - name: order
+            label: ترتیب نمایش در دسته
+            type: number
+
+  # ---------- gallery ----------
+  - name: gallery
+    label: گالری تصاویر
+    type: file
+    path: content/gallery.json
+    fields:
+      - name: gallery
+        label: تصاویر گالری
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{caption}'
+        fields:
+          - name: image
+            label: تصویر
+            type: image
+          - name: caption
+            label: کپشن
+            type: string
+          - name: order
+            label: ترتیب نمایش
+            type: number
