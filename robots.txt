@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
 
-# بعد از انتشار، نشانی زیر را با دامنه واقعی خودتان جایگزین کنید
-# (replace with your real deployed URL after publishing)
+# GitHub Pages sitemap for this repository
 Sitemap: https://lasthope2007.github.io/test7menu/sitemap.xml
