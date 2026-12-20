@@ -8,7 +8,7 @@ import { MenuController, ProductModal } from './menu.js';
 
 function loadJSON(path) {
   // Resolve from this module so /repo and /repo/ both work on GitHub Pages.
-  const url = new URL(`../${String(path).replace(/^\\/+/, '')}`, import.meta.url);
+  const url = new URL(`../${String(path).replace(/^\/+/, '')}`, import.meta.url);
   return fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-cache' }).then((res) => {
     if (!res.ok) throw new Error(`${path} → HTTP ${res.status}`);
     return res.json();
