@@ -25,7 +25,32 @@ function applySettings(s) {
   setMeta('meta[name="description"]', s.seoDescription);
   setMeta('meta[property="og:title"]', s.seoTitle);
   setMeta('meta[property="og:description"]', s.seoDescription);
-  setMeta('meta[property="og:image"]', assetPath(s.heroImage));
+
+  const siteUrl = s.siteUrl ? new URL(s.siteUrl, window.location.href).href : window.location.href;
+  const canonicalUrl = siteUrl.endsWith('/') ? siteUrl : `${siteUrl}/`;
+  const heroImageUrl = new URL(assetPath(s.heroImage || 'assets/images/brand/hero.webp'), window.location.href).href;
+  setMeta('meta[property="og:url"]', canonicalUrl);
+  setMeta('meta[property="og:image"]', heroImageUrl);
+
+  const canonicalLink = document.head.querySelector('link[rel="canonical"]');
+  if (canonicalLink) canonicalLink.href = canonicalUrl;
+
+  const structuredData = document.querySelector('script[type="application/ld+json"]');
+  if (structuredData) {
+    try {
+      const schema = JSON.parse(structuredData.textContent);
+      schema.name = s.nameFa || schema.name;
+      schema.alternateName = s.nameEn || schema.alternateName;
+      schema.slogan = s.tagline || schema.slogan;
+      schema.url = canonicalUrl;
+      schema.image = heroImageUrl;
+      schema.telephone = s.phoneHref || schema.telephone;
+      if (schema.address && s.address) schema.address.streetAddress = s.address;
+      structuredData.textContent = JSON.stringify(schema);
+    } catch (error) {
+      console.warn('[risheh] Structured data could not be updated.', error);
+    }
+  }
 
   /* header */
   $('#brand-name-fa').textContent = s.nameFa;
