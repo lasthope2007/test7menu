@@ -826,3 +826,83 @@
 .gallery .kicker--en {
   color: var(--sage);
 }
+
+
+/* ---------- category navigation: touch-friendly, predictable overflow ---------- */
+.cat-nav-wrap {
+  top: var(--header-h, 110px);
+  isolation: isolate;
+}
+
+.cat-nav-wrap > .container {
+  min-width: 0;
+}
+
+.cat-nav {
+  direction: rtl;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: .55rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scroll-padding-inline: .5rem;
+  padding: .7rem .1rem;
+}
+
+.chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  min-height: 46px;
+  cursor: pointer;
+}
+
+.chip:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--olive) 55%, white);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .cat-nav-wrap {
+    top: var(--header-h, 96px);
+  }
+
+  .cat-nav {
+    gap: .45rem;
+    padding-block: .65rem;
+    scroll-snap-type: inline proximity;
+  }
+
+  .chip {
+    min-height: 44px;
+    padding-inline: .95rem;
+    font-size: .88rem;
+  }
+}
+
+/* Native dialog must remain scrollable and centered on every viewport. */
+.product-modal[open] {
+  margin: auto;
+  max-height: calc(100dvh - 2rem);
+}
+
+.product-modal__frame {
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+@media (max-width: 768px) {
+  .product-modal__frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-modal__body {
+    min-width: 0;
+    padding: 1.15rem;
+  }
+}
