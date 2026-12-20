@@ -340,6 +340,8 @@
   }
 
   .mobile-nav {
+    display: flex;
+    flex-direction: column;
     z-index: 80;
     max-height: min(70dvh, 520px);
     overflow-y: auto;
