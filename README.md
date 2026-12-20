@@ -73,12 +73,12 @@ python3 -m http.server 8000
    git add -A
    git commit -m "RĪSHEH CAFÉ digital menu"
    git branch -M main
-   git remote add origin https://github.com/USERNAME/risheh-cafe.git
+   git remote add origin https://github.com/lasthope2007/test7menu.git
    git push -u origin main
    ```
 2. در مخزن: **Settings → Pages → Build and deployment → Source** را روی **GitHub Actions** بگذارید.
 3. ورک‌فلو `.github/workflows/deploy.yml` با هر push به `main` به‌طور خودکار دیپلوی می‌کند.
-4. سایت روی `https://USERNAME.github.io/risheh-cafe/` در دسترس خواهد بود.
+4. سایت روی `https://lasthope2007.github.io/test7menu/` در دسترس خواهد بود.
 
 **بعد از انتشار، این چهار مورد را با نشانی واقعی جایگزین کنید** (فعلاً یک دامنه‌ی نمونه‌ی `risheh-cafe.example.com` هستند):
 
@@ -87,7 +87,7 @@ python3 -m http.server 8000
 - `index.html` → `rel="canonical"` و `og:url` و نشانی تصویر `og:image`
 - `content/settings.json` → فیلد `siteUrl`
 
-همه‌ی مسیرهای داخلی (تصاویر، فونت‌ها، JSON) **نسبی** هستند، پس سایت زیر مسیر `/risheh-cafe/` هم بدون تغییر کار می‌کند.
+همه‌ی مسیرهای داخلی (تصاویر، فونت‌ها، JSON) **نسبی** هستند، بنابراین سایت در مسیر `/test7menu/` هم بدون تغییر کار می‌کند.
 
 ---
 
@@ -100,7 +100,7 @@ python3 -m http.server 8000
 1. مخزن را روی GitHub پوش کنید (بخش قبل).
 2. در [app.pagescms.org](https://app.pagescms.org) با GitHub وارد شوید.
 3. «GitHub App» را روی اکانت/سازمانی که مخزن در آن است نصب کنید.
-4. مخزن `risheh-cafe` را جست‌وجو و باز کنید — پیکربندی از `.pages.yml` خوانده می‌شود.
+4. مخزن `test7menu` را جست‌وجو و باز کنید — پیکربندی از `.pages.yml` خوانده می‌شود.
 5. محتوا را ویرایش و **Save** بزنید؛ کامیت به مخزن اعمال و GitHub Pages خودکار بازسازی می‌شود.
 
 > **شفاف‌سازی:** تا زمانی که شما این اتصال را با اکانت GitHub خودتان انجام ندهید، هیچ اتصال زنده‌ای بین CMS و مخزن برقرار نشده است؛ این پروژه فقط «آماده‌ی اتصال» است.
