@@ -126,8 +126,10 @@ function setupHeader() {
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
+  const headerInner = header.querySelector('.header-inner');
   const setHeaderVar = () => {
-    document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`);
+    const rowHeight = headerInner ? headerInner.getBoundingClientRect().height : 72;
+    document.documentElement.style.setProperty('--header-h', `${Math.ceil(rowHeight)}px`);
   };
   setHeaderVar();
   window.addEventListener('resize', debounce(setHeaderVar, 160));
