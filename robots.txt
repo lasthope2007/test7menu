@@ -3,4 +3,4 @@ Allow: /
 
 # بعد از انتشار، نشانی زیر را با دامنه واقعی خودتان جایگزین کنید
 # (replace with your real deployed URL after publishing)
-Sitemap: https://risheh-cafe.example.com/sitemap.xml
+Sitemap: https://lasthope2007.github.io/test7menu/sitemap.xml
